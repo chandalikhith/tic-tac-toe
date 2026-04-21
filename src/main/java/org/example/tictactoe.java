@@ -1,64 +1,46 @@
-import java.util.Random;
+import java.util.Scanner;
 
-public class GameSetup {
-
-    // Game State Variables
-    private String player1Name;
-    private String player2Name;
-    private String currentPlayer;
-    private char player1Symbol;
-    private char player2Symbol;
-
-    public GameSetup(String p1, String p2) {
-        this.player1Name = p1;
-        this.player2Name = p2;
-    }
+public class GameInputHandler {
 
     /**
-     * Performs the random toss, assigns symbols, and sets the starting player.
+     * Prompts the user to enter a slot number and validates the input.
+     * * @param scanner The shared Scanner object for reading input.
+     * @return A validated integer between 1 and 9.
      */
-    public void performInitialization() {
-        System.out.println("Initiating toss...");
+    public static int getSlotChoice(Scanner scanner) {
+        int slot = -1;
+        boolean isValid = false;
 
-        // 1. Random Number Generation
-        Random random = new Random();
-        int tossResult = random.nextInt(2); // Generates 0 or 1
+        while (!isValid) {
+            System.out.print("Enter your slot choice (1-9): ");
 
-        // 2. Conditional Logic & State Assignment
-        if (tossResult == 0) {
-            // Player 1 wins the toss
-            currentPlayer = player1Name;
-            player1Symbol = 'X';
-            player2Symbol = 'O';
-            System.out.println("Result: " + player1Name + " won the toss.");
-        } else {
-            // Player 2 wins the toss
-            currentPlayer = player2Name;
-            player1Symbol = 'O';
-            player2Symbol = 'X';
-            System.out.println("Result: " + player2Name + " won the toss.");
+            // Check if the input is an integer
+            if (scanner.hasNextInt()) {
+                slot = scanner.nextInt();
+
+                // Validate the range
+                if (slot >= 1 && slot <= 9) {
+                    isValid = true;
+                } else {
+                    System.out.println("Error: Please choose a number between 1 and 9.");
+                }
+            } else {
+                // Clear the invalid input from the buffer
+                System.out.println("Error: Invalid input. Please enter a numeric value.");
+                scanner.next();
+            }
         }
-
-        displayGameStatus();
+        return slot;
     }
-
-    private void displayGameStatus() {
-        System.out.println("-------------------------------------");
-        System.out.println("Game Setup Complete:");
-        System.out.println("Starting Player: " + currentPlayer);
-        System.out.println(player1Name + " symbol: " + player1Symbol);
-        System.out.println(player2Name + " symbol: " + player2Symbol);
-        System.out.println("-------------------------------------");
-    }
-
-    // Getters to retrieve state for gameplay
-    public String getCurrentPlayer() { return currentPlayer; }
-    public char getPlayer1Symbol() { return player1Symbol; }
-    public char getPlayer2Symbol() { return player2Symbol; }
 
     public static void main(String[] args) {
-        // Simulation of the game system starting
-        GameSetup game = new GameSetup("Alice", "Bob");
-        game.performInitialization();
+        // Usage example:
+        Scanner scanner = new Scanner(System.in);
+        int chosenSlot = getSlotChoice(scanner);
+
+        System.out.println("Slot " + chosenSlot + " recorded successfully.");
+
+        // Close scanner when application finishes
+        scanner.close();
     }
 }
