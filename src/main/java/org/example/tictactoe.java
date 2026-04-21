@@ -1,46 +1,26 @@
-import java.util.Scanner;
-
-public class GameInputHandler {
+public class GridMapper {
 
     /**
-     * Prompts the user to enter a slot number and validates the input.
-     * * @param scanner The shared Scanner object for reading input.
-     * @return A validated integer between 1 and 9.
+     * Converts a slot number (1-9) to 2D array coordinates.
+     * @param slot The input from the user (1-9).
+     * @return An int array where index 0 is the row and index 1 is the column.
      */
-    public static int getSlotChoice(Scanner scanner) {
-        int slot = -1;
-        boolean isValid = false;
+    public static int[] getCoordinates(int slot) {
+        // Adjust slot to 0-8 range
+        int adjustedSlot = slot - 1;
 
-        while (!isValid) {
-            System.out.print("Enter your slot choice (1-9): ");
+        int row = adjustedSlot / 3;
+        int col = adjustedSlot % 3;
 
-            // Check if the input is an integer
-            if (scanner.hasNextInt()) {
-                slot = scanner.nextInt();
-
-                // Validate the range
-                if (slot >= 1 && slot <= 9) {
-                    isValid = true;
-                } else {
-                    System.out.println("Error: Please choose a number between 1 and 9.");
-                }
-            } else {
-                // Clear the invalid input from the buffer
-                System.out.println("Error: Invalid input. Please enter a numeric value.");
-                scanner.next();
-            }
-        }
-        return slot;
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
-        // Usage example:
-        Scanner scanner = new Scanner(System.in);
-        int chosenSlot = getSlotChoice(scanner);
+        // Example Usage:
+        int userChoice = 5; // User selects center slot
+        int[] coords = getCoordinates(userChoice);
 
-        System.out.println("Slot " + chosenSlot + " recorded successfully.");
-
-        // Close scanner when application finishes
-        scanner.close();
+        System.out.println("Slot " + userChoice + " maps to: ["
+                + coords[0] + "][" + coords[1] + "]");
     }
 }
